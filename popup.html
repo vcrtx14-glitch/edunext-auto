@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>EduNext Auto</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<!-- Bộ icon SVG (tự vẽ, kiểu sticker) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="sticker" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/>
+      <feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/>
+      <feOffset in="d" dy="2" result="so"/><feFlood flood-color="#000" flood-opacity=".22"/><feComposite in2="so" operator="in" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f2a516"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#8e98a8"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe25a"/><stop offset="1" stop-color="#3f9f1c"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ff"/><stop offset="1" stop-color="#3d97e8"/></linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa6c9"/><stop offset="1" stop-color="#f2578f"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f0dfc0"/></linearGradient>
+
+    <g id="i-chat" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 14h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-8 7v-7h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="url(#rose)"/>
+      <path d="M10 18h22" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+      <circle cx="15" cy="27" r="2.6" fill="#fff" stroke="none"/><circle cx="23" cy="27" r="2.6" fill="#fff" stroke="none"/><circle cx="31" cy="27" r="2.6" fill="#fff" stroke="none"/>
+      <path d="M34 30h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-2v6l-7-6H34a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6z" fill="url(#sky)"/>
+      <path d="M41 38c0-3 2-5 4.5-5s4.5 1.8 4.5 4.2c0 3.6-4.5 3.6-4.5 6.6" fill="none" stroke="#fff" stroke-width="3"/>
+      <circle cx="45.5" cy="48" r="1.8" fill="#fff" stroke="none"/>
+    </g>
+    <g id="i-book" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M6 18c9-4 18-3 26 3v34c-8-6-17-7-26-3z" fill="url(#leaf)"/>
+      <path d="M58 18c-9-4-18-3-26 3v34c8-6 17-7 26-3z" fill="url(#leaf)"/>
+      <path d="M10 17c8-3 15-2 22 3v31c-7-5-14-6-22-3z" fill="url(#paper)"/>
+      <path d="M54 17c-8-3-15-2-22 3v31c7-5 14-6 22-3z" fill="url(#paper)"/>
+      <path d="M15 25c5-1 9 0 13 2M15 31c5-1 9 0 13 2M15 37c5-1 9 0 13 2M36 27c4-2 8-3 13-2M36 33c4-2 8-3 13-2" stroke="#c9a66f" stroke-width="2"/>
+      <path d="M44 15v17l4-3 4 3V16" fill="#ff5a6e"/>
+    </g>
+    <g id="i-cap" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M17 30v12c0 5 30 5 30 0V30" fill="#3d4a8a"/>
+      <path d="M32 12 4 24l28 12 28-12z" fill="#5565b8"/>
+      <path d="M10 24 32 15l22 9" fill="none" stroke="#8d9be0" stroke-width="2"/>
+      <path d="M32 24l18 6v14" fill="none" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M47 43h6l1 9h-8z" fill="url(#gold)"/>
+      <circle cx="32" cy="24" r="3" fill="url(#gold)"/>
+    </g>
+    <g id="i-count" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="6" y="6" width="52" height="54" rx="10" fill="url(#sky)"/>
+      <rect x="13" y="14" width="38" height="28" rx="6" fill="#fff"/>
+      <text x="32" y="37" text-anchor="middle" font-family="Segoe UI" font-weight="900" font-size="24" fill="#2f6fc0" stroke="none">3</text>
+      <path d="M16 51h11M37 51h11M42.5 45.5v11" stroke="#fff" stroke-width="3.8"/>
+      <path d="M11 10h24" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    </g>
+    <g id="i-gear" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M36 8h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z" fill="url(#steel)" transform="translate(-6 -2) scale(.95)"/>
+      <circle cx="34" cy="30" r="7" fill="#fff"/>
+      <path d="M8 56l18-18" stroke="#4a2c16" stroke-width="9"/><path d="M8 56l18-18" stroke="#ffb33d" stroke-width="5"/>
+      <path d="M22 34a8 8 0 1 0 11 11l-4-1-1-4 4-4-1-4z" fill="url(#gold)"/>
+      <path d="M50 46l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff36b" stroke-width="1.8"/>
+    </g>
+    <g id="i-scroll" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M16 10h34a6 6 0 0 1 0 12h-2v30a6 6 0 0 1-6 6H14a6 6 0 0 1 0-12h2z" fill="url(#paper)"/>
+      <path d="M44 10a6 6 0 0 1 6 6 6 6 0 0 1-6 6H16" fill="#e8c993"/>
+      <path d="M14 46a6 6 0 0 1 6 6 6 6 0 0 1-6 6" fill="#e8c993"/>
+      <path d="M22 30h18M22 36h18M22 42h12" stroke="#b9925a" stroke-width="2.2"/>
+      <circle cx="44" cy="46" r="6" fill="#e2384f"/><path d="M42 46h4" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g id="i-robot" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M32 6v8"/><circle cx="32" cy="6" r="3.5" fill="#ff6b8e"/>
+      <rect x="9" y="14" width="46" height="36" rx="13" fill="#f4f8ff"/>
+      <rect x="15" y="21" width="34" height="21" rx="9" fill="#2b3d66"/>
+      <circle cx="25" cy="31" r="4" fill="#6ff0ff" stroke="none"/><circle cx="39" cy="31" r="4" fill="#6ff0ff" stroke="none"/>
+      <circle cx="26.3" cy="29.5" r="1.4" fill="#fff" stroke="none"/><circle cx="40.3" cy="29.5" r="1.4" fill="#fff" stroke="none"/>
+      <ellipse cx="18" cy="45" rx="3.5" ry="2" fill="#ffb3c8" stroke="none"/><ellipse cx="46" cy="45" rx="3.5" ry="2" fill="#ffb3c8" stroke="none"/>
+      <rect x="4" y="27" width="6" height="12" rx="3" fill="url(#sky)"/><rect x="54" y="27" width="6" height="12" rx="3" fill="url(#sky)"/>
+      <path d="M14 18c4-2 9-3 14-3" stroke="#fff" stroke-width="3"/>
+      <path d="M22 50h20v6H22z" fill="#c9d6ec"/>
+    </g>
+    <g id="i-photo" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(-8 32 34)">
+        <rect x="8" y="12" width="48" height="40" rx="4" fill="#c8894a"/>
+        <rect x="13" y="17" width="38" height="30" rx="2" fill="url(#sky)"/>
+        <path d="M13 47l12-14 8 9 6-6 12 11z" fill="url(#leaf)"/>
+        <circle cx="42" cy="25" r="4.5" fill="#ffe14a"/>
+      </g>
+      <path d="M36 50l18-4 4 12-18 4z" fill="#fff"/><path d="M40 52l12-3" stroke="#ffb6d0" stroke-width="2"/>
+    </g>
+    <g id="i-search" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="8" y="8" width="34" height="44" rx="4" fill="#fff"/>
+      <path d="M14 18h20M14 25h20M14 32h12" stroke="#b5bccb" stroke-width="2.2"/>
+      <path d="M46 46l12 12" stroke="#4a2c16" stroke-width="9"/><path d="M46 46l12 12" stroke="#c96b2c" stroke-width="5"/>
+      <circle cx="38" cy="38" r="13" fill="#bfe8ff" fill-opacity=".85"/>
+      <circle cx="38" cy="38" r="13" fill="none" stroke="url(#gold)" stroke-width="5"/>
+      <circle cx="38" cy="38" r="15.5" fill="none"/><circle cx="38" cy="38" r="10.5" fill="none"/>
+      <path d="M32 33a8 8 0 0 1 6-4" stroke="#fff" stroke-width="3"/>
+    </g>
+    <g id="i-copy" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="20" y="14" width="34" height="42" rx="5" fill="#c8894a"/>
+      <rect x="24" y="20" width="26" height="32" rx="2" fill="#fff"/>
+      <rect x="30" y="10" width="14" height="8" rx="3" fill="url(#steel)"/>
+      <path d="M29 28h16M29 34h16M29 40h10" stroke="#b5bccb" stroke-width="2.2"/>
+      <rect x="6" y="24" width="22" height="30" rx="4" fill="url(#rose)" transform="rotate(-10 17 39)"/>
+      <path d="M11 34h11M11 40h11" stroke="#fff" stroke-width="2.4" transform="rotate(-10 17 39)"/>
+    </g>
+    <g id="i-laptop" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="12" y="12" width="40" height="28" rx="4" fill="#3b4566"/>
+      <rect x="16" y="16" width="32" height="20" rx="2" fill="url(#sky)"/>
+      <path d="M21 26l4-3-4-3M28 28h8" stroke="#fff" stroke-width="2.6"/>
+      <path d="M6 44h52l-4 8H10z" fill="url(#steel)"/>
+    </g>
+    <g id="i-math" stroke="#4a2c16" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="12" y="8" width="40" height="50" rx="7" fill="#ffb84d"/>
+      <rect x="17" y="13" width="30" height="12" rx="3" fill="#e9ffe0"/>
+      <text x="44" y="23" text-anchor="end" font-family="Segoe UI" font-weight="900" font-size="10" fill="#2e7a20" stroke="none">x²+1</text>
+      <rect x="17" y="30" width="8" height="7" rx="2" fill="#fff"/><rect x="28" y="30" width="8" height="7" rx="2" fill="#fff"/><rect x="39" y="30" width="8" height="7" rx="2" fill="#ff6b8e"/>
+      <rect x="17" y="41" width="8" height="7" rx="2" fill="#fff"/><rect x="28" y="41" width="8" height="7" rx="2" fill="#fff"/><rect x="39" y="41" width="8" height="13" rx="2" fill="url(#leaf)"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="popup">
+  <!-- ===== TRÁI: ảnh nền + HUD + nút lớn (bấm vào nền để chọn ảnh) ===== -->
+  <div class="left" id="leftCol" title="Bấm vào nền để chọn ảnh">
+    <div class="bg-img" id="bgImg"></div>
+    <div class="bg-shade" id="bgShade"></div>
+    <input type="file" id="avatarFile" accept="image/*" hidden>
+
+    <div class="hud">
+      <div class="hud-top">
+        <div class="meter noplus">
+          <div class="m-top"><span class="m-lab tp">Lượt</span><span class="m-time" id="clock">--:--</span><span class="m-val tp" id="turnVal">10/10</span></div>
+          <span class="bar"><i id="turnBar"></i></span>
+        </div>
+        <div class="meter">
+          <div class="m-top"><span class="m-lab rp">Bài</span><span class="m-val rp" id="lessonVal">0/3</span></div>
+          <span class="pips" id="pips"></span>
+          <button class="plus" data-open="pSet" title="Chỉnh số bài"></button>
+        </div>
+      </div>
+      <div class="hud-row">
+        <div class="chip"><svg class="stk" viewBox="0 0 64 64"><use href="#i-book" id="chipIcon"/></svg><span id="subjText">Chưa chạy môn</span></div>
+        <div class="chip"><span id="stText">Đang kiểm tra...</span><i class="led" id="dot"></i></div>
+      </div>
+    </div>
+
+    <div class="hint" id="bgHint"><svg class="stk" viewBox="0 0 64 64"><use href="#i-photo"/></svg>Ảnh nền của bạn<br>(bấm để chọn)</div>
+
+    <button class="big" id="bigBtn"><span class="ribbon" id="ribbon">Chế độ: Chỉ trả lời</span><span class="inner"><span class="word" id="bigWord">AUTO ANSWER</span></span></button>
+    <div class="ver" id="verText">v2.4.1</div>
+  </div>
+
+  <!-- ===== PHẢI: menu ===== -->
+  <div class="right">
+    <div class="title">EduNext Auto</div>
+    <div class="scroll">
+      <div class="sec-wrap"><div class="sec">Chế độ</div></div>
+      <div class="grid" id="modes">
+        <button class="tile" data-mode="answer"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-chat"/></svg><span class="tx">Chỉ trả lời</span></button>
+        <button class="tile" data-mode="course"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-book"/></svg><span class="tx">Nhiều bài</span></button>
+        <button class="tile" data-mode="subjects"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-cap"/></svg><span class="tx">Nhiều môn</span></button>
+        <button class="tile" data-open="pSet"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-count"/></svg><span class="tx" id="maxLessonsTile">Số bài: 3</span></button>
+      </div>
+
+      <div class="sec-wrap"><div class="sec">Môn học (tick môn cho chế độ Nhiều môn)</div></div>
+      <div class="course-list" id="courseList"></div>
+
+      <div class="sec-wrap"><div class="sec" id="lessonSec">Bài học (tick bài muốn tự làm)</div></div>
+      <div class="rowb"><button class="gbtn" id="lessonAllBtn">Chọn hết</button><button class="gbtn off" id="lessonNoneBtn">Bỏ hết</button></div>
+      <div class="course-list" id="lessonList"></div>
+      <div class="note">Không tick bài nào = làm lần lượt như cũ (theo "Số bài tối đa"). Có tick = chỉ làm các bài đã tick.</div>
+
+      <div class="sec-wrap"><div class="sec">Khác</div></div>
+      <div class="grid">
+        <button class="tile" data-open="pAI"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-gear"/></svg><span class="tx">Cấu hình AI</span></button>
+        <button class="tile" data-open="pLog"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-scroll"/></svg><span class="tx">Nhật ký</span></button>
+        <button class="tile" data-open="pAuto"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-robot"/></svg><span class="tx">Tự động</span></button>
+        <button class="tile" data-open="pGuide"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-book"/></svg><span class="tx">Hướng dẫn</span></button>
+        <button class="tile" id="bigWinBtn"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-laptop"/></svg><span class="tx">Cửa sổ lớn</span></button>
+        <button class="tile" data-open="pImg"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-photo"/></svg><span class="tx">Ảnh nền</span></button>
+        <button class="tile" id="dumpDomBtn"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-search"/></svg><span class="tx">Chẩn đoán</span></button>
+        <button class="tile" id="copyLogBtn"><svg class="ic stk" viewBox="0 0 64 64"><use href="#i-copy"/></svg><span class="tx" id="copyLogText">Sao chép<br>nhật ký</span></button>
+      </div>
+    </div>
+
+    <!-- bảng con -->
+    <div class="panel" id="pAI">
+      <button class="back">◀ Quay lại</button>
+      <div class="sec-wrap"><div class="sec">Cấu hình AI</div></div>
+      <div class="field"><label>Gemini API Key</label><div class="pw-row"><input type="password" id="geminiKey" placeholder="AIza..."><button type="button" class="eye" data-target="geminiKey" title="Hiện/ẩn">👁</button></div></div>
+      <div class="field"><label>Model</label><input type="text" id="geminiModel" value="gemini-3.5-flash-lite"></div>
+      <div class="note">Chỉ hỗ trợ Google Gemini. Chưa có key? Xem mục <b>Hướng dẫn</b> (lấy key miễn phí tại aistudio.google.com/apikey).</div>
+      <div class="rowb"><button class="gbtn" id="saveBtn">Lưu cấu hình</button></div>
+    </div>
+
+    <div class="panel" id="pLog">
+      <button class="back">◀ Quay lại</button>
+      <div class="log" id="logContainer"></div>
+      <div class="rowb">
+        <button class="gbtn off" id="errOnlyBtn">Chỉ lỗi</button>
+        <button class="gbtn off" id="clearLogBtn">Xóa</button>
+        <button class="gbtn" id="saveLogBtn">Lưu file</button>
+      </div>
+    </div>
+
+    <div class="panel" id="pAuto">
+      <button class="back">◀ Quay lại</button>
+      <div class="sec-wrap"><div class="sec">Tự động</div></div>
+      <div class="course"><div class="c-ic"><svg class="stk" viewBox="0 0 64 64"><use href="#i-chat"/></svg></div>
+        <div class="c-main"><div class="c-name">Khung "Làm rõ ý định"</div><div class="c-row">Tự chọn "Tiếp tục sang phần sau"</div></div>
+        <button class="gbtn" data-flag="autoCard">Bật</button></div>
+      <div class="course"><div class="c-ic"><svg class="stk" viewBox="0 0 64 64"><use href="#i-search"/></svg></div>
+        <div class="c-main"><div class="c-name">Bấm "Gợi ý" khi sai 2 lần</div><div class="c-row"><span class="c-pill">thử nghiệm</span></div></div>
+        <button class="gbtn" data-flag="autoHint">Bật</button></div>
+    </div>
+
+    <div class="panel" id="pSet">
+      <button class="back">◀ Quay lại</button>
+      <div class="sec-wrap"><div class="sec">Số bài mỗi lần chạy</div></div>
+      <div class="field"><label>Số bài tối đa (chế độ Nhiều bài / Nhiều môn)</label><input type="number" id="maxLessons" min="1" max="50" value="3"></div>
+      <div class="note">Giới hạn lượt: 10 lượt khi Chỉ trả lời, 40 lượt mỗi bài khi chạy nhiều bài.</div>
+    </div>
+
+    <div class="panel" id="pGuide">
+      <button class="back">◀ Quay lại</button>
+      <div class="sec-wrap"><div class="sec">Hướng dẫn sử dụng</div></div>
+      <div class="guide">
+        <h4>1. Cài extension</h4>
+        <p>Giải nén file ZIP → mở <b>chrome://extensions</b> → bật <b>Chế độ nhà phát triển</b> → <b>Tải tiện ích đã giải nén</b> → chọn thư mục vừa giải nén. Sau khi cập nhật bản mới: bấm nút tải lại (⟳) ở extension rồi F5 trang EduNext.</p>
+
+        <h4>2. Lấy và nhập API key Gemini (bắt buộc)</h4>
+        <ol>
+          <li>Vào <b>aistudio.google.com/apikey</b>, đăng nhập Google, bấm <b>Create API key</b>, chép key (bắt đầu bằng <code>AIza</code>).</li>
+          <li>Mở popup → <b>Cấu hình AI</b> → dán key vào ô <b>Gemini API Key</b>.</li>
+          <li>Ô <b>Model</b> để mặc định <code>gemini-3.5-flash-lite</code> (đổi tên model nếu Google đổi).</li>
+          <li>Bấm <b>Lưu cấu hình</b> (thấy "Đã lưu ✓"). Nút 👁 để hiện/ẩn key.</li>
+        </ol>
+        <p>Key chỉ lưu trong máy bạn (chrome.storage.local), gửi thẳng tới Google, không qua máy chủ nào khác. Đừng chia sẻ key cho người khác. Gói miễn phí có giới hạn số lượt: gặp lỗi 429 là hết lượt, chờ một lúc rồi chạy lại.</p>
+
+        <h4>3. Bật tự trả lời</h4>
+        <p>Mở trang chat bài học trên EduNext, bấm nút lớn <b>AUTO ANSWER</b> (đổi thành <b>ĐANG CHẠY</b>). Bấm lần nữa để tắt. Ô trạng thái cho biết đang đợi bot, hỏi AI, điền hay nộp đáp án.</p>
+
+        <h4>4. Ba chế độ</h4>
+        <p><b>Chỉ trả lời</b>: trả lời bài đang mở, tối đa 10 lượt.<br>
+        <b>Nhiều bài</b>: tự chọn bài trong môn đang mở và làm lần lượt, tối đa 40 lượt mỗi bài.<br>
+        <b>Nhiều môn</b>: tick môn ở mục <b>Môn học</b> rồi chọn chế độ này; extension mở lần lượt từng môn đã tick (phải mở trang My Courses một lần để đọc danh sách môn).</p>
+
+        <h4>5. Chọn bài muốn làm</h4>
+        <p>Ở mục <b>Bài học</b>, tick các bài cần làm (có nút Chọn hết / Bỏ hết). Có tick: chỉ làm các bài đã tick. Không tick: làm lần lượt theo <b>Số bài</b> tối đa. Danh sách bài hiện ra sau khi mở khung Course Lesson List của môn.</p>
+
+        <h4>6. Số bài tối đa</h4>
+        <p>Ô <b>Số bài</b>: giới hạn số bài mỗi lần chạy khi không tick bài nào (1–50).</p>
+
+        <h4>7. Hai thanh năng lượng trên đầu</h4>
+        <p><b>Lượt</b>: số lượt trả lời còn lại, giảm dần sau mỗi lượt (hết là dừng). <b>Bài</b>: số bài còn lại, giảm dần sau mỗi bài xong. Thanh chuyển đỏ khi gần hết.</p>
+
+        <h4>8. Mục Tự động</h4>
+        <p><b>Khung "Làm rõ ý định"</b>: tự chọn "Tiếp tục sang phần sau" rồi xác nhận (nên bật).<br>
+        <b>Gợi ý khi sai 2 lần</b>: thử nghiệm, mặc định tắt.</p>
+
+        <h4>9. Ảnh nền</h4>
+        <p>Bấm vào nền cột trái hoặc mục <b>Ảnh nền</b> để chọn ảnh từ máy. Trong mục Ảnh nền có thanh trượt <b>độ tối</b>, <b>phóng to</b> và <b>vị trí ngang/dọc</b> để chọn đúng phần ảnh muốn hiện; nút <b>Đặt lại vị trí</b> đưa về mặc định. Ảnh chỉ lưu trong máy.</p>
+
+        <h4>9b. Khung bị cắt / muốn xem rộng hơn</h4>
+        <p>Popup tự thu nhỏ cho vừa khi trình duyệt phóng to. Muốn khung to hơn, bấm <b>Cửa sổ lớn</b> (mục Khác): popup mở thành cửa sổ riêng, kéo to nhỏ tuỳ ý. Cửa sổ lớn vẫn điều khiển tab EduNext bạn đang xem.</p>
+
+        <h4>10. Khi gặp lỗi</h4>
+        <p><b>Thiếu Gemini API Key</b>: chưa nhập hoặc chưa lưu key.<br>
+        <b>HTTP 429</b>: hết lượt miễn phí, chờ rồi chạy lại.<br>
+        <b>404 model không tồn tại</b>: sửa tên model trong Cấu hình AI.<br>
+        <b>"Mất kết nối extension, hãy F5"</b>: extension vừa được tải lại, F5 trang EduNext.<br>
+        <b>Đứng im</b>: tắt rồi bật lại AUTO ANSWER, hoặc F5. Vẫn đứng: mở <b>Nhật ký</b> → <b>Lưu file</b>, bấm <b>Chẩn đoán</b> khi đang đứng rồi gửi cho người hỗ trợ.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="pImg">
+      <button class="back">◀ Quay lại</button>
+      <div class="sec-wrap"><div class="sec">Ảnh nền</div></div>
+      <div class="field"><label>Độ tối phủ lên ảnh: <span id="bgOpacityVal">20</span>%</label><input type="range" id="bgOpacity" min="0" max="60" value="20"></div>
+      <div class="field"><label>Phóng to ảnh: <span id="bgScaleVal">100</span>%</label><input type="range" id="bgScale" min="100" max="300" value="100"></div>
+      <div class="field"><label>Vị trí ngang (trái ↔ phải): <span id="bgXVal">50</span>%</label><input type="range" id="bgX" min="0" max="100" value="50"></div>
+      <div class="field"><label>Vị trí dọc (trên ↔ dưới): <span id="bgYVal">0</span>%</label><input type="range" id="bgY" min="0" max="100" value="0"></div>
+      <div class="rowb"><button class="gbtn off" id="removeImgBtn">Gỡ ảnh</button><button class="gbtn off" id="resetImgBtn">Đặt lại vị trí</button><button class="gbtn" id="pickImgBtn">Chọn ảnh khác</button></div>
+      <div class="note">Ảnh được thu nhỏ và chỉ lưu trong máy bạn (chrome.storage.local).</div>
+    </div>
+  </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

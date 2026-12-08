@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "EduNext Auto",
+  "version": "2.4.1",
+  "description": "EduNext Auto - tự trả lời chatbot EduNext THPT (FPT School) - v2.4.1",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "host_permissions": [
+    "*://*.fpt.edu.vn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.fpt.edu.vn/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EduNext Auto v2.4.1"
+  }
+}
